@@ -29,6 +29,7 @@ use objc2_core_graphics::{
 };
 use objc2_foundation::{MainThreadMarker, NSNotification, NSNotificationName};
 
+use super::corners::ScreenCornerPanels;
 use super::ghosts::GhostPanels;
 use super::hotkey_overlay::HotkeyOverlayPanels;
 use super::overlay::Overlay;
@@ -195,6 +196,9 @@ pub struct MacBackend {
     overview: Option<Overview>,
     /// The windows the list of key bindings is drawn in, once it has been shown.
     hotkey_panels: Option<HotkeyOverlayPanels>,
+    /// The round bottom corners of the built-in display, and the radius they were asked for.
+    corner_panels: Option<ScreenCornerPanels>,
+    corner_radius: Option<f64>,
     /// The list of key bindings on screen, if any.
     hotkey_overlay: Option<HotkeyOverlay>,
     /// Pictures of windows for the overview, if the config asks for them.
@@ -246,6 +250,8 @@ impl MacBackend {
             overview_panels: None,
             overview: None,
             hotkey_panels: None,
+            corner_panels: None,
+            corner_radius: None,
             hotkey_overlay: None,
             thumbnails: Thumbnails::new(),
             thumbnails_shown: 0,
@@ -899,6 +905,18 @@ impl WindowBackend for MacBackend {
             .set(&displays, outlines);
     }
 
+    fn set_screen_corners(&mut self, radius: Option<f64>) {
+        // Called on every pass; display changes are dealt with where they are noticed.
+        if radius == self.corner_radius && (self.corner_panels.is_some() || radius.is_none()) {
+            return;
+        }
+        self.corner_radius = radius;
+        let displays = display::displays(self.mtm);
+        self.corner_panels
+            .get_or_insert_with(ScreenCornerPanels::new)
+            .set(&displays, radius);
+    }
+
     fn set_ghosts(&mut self, ghosts: &[Ghost]) {
         // This is called on every pass, and on nearly all of them there are none.
         if ghosts.is_empty() && self.ghosts.is_empty() {
@@ -1032,6 +1050,10 @@ impl WindowBackend for MacBackend {
                     // A new display needs an overlay of its own.
                     if let Some(overlay) = &mut self.overlay {
                         overlay.set(&display::displays(self.mtm), &self.outlines);
+                    }
+                    // The corners go where the built-in display is now.
+                    if let Some(panels) = &mut self.corner_panels {
+                        panels.set(&display::displays(self.mtm), self.corner_radius);
                     }
                     // The list of key bindings is in the middle of each display.
                     if let (Some(panels), Some(overlay)) =

@@ -203,6 +203,45 @@ impl MergeWith<OverviewPart> for Overview {
     }
 }
 
+// ELARA: not in niri. Round bottom corners for the built-in display of a MacBook, whose
+// top corners are round and bottom corners square.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct ScreenCorners {
+    pub off: bool,
+    /// How round the corners are, in logical pixels.
+    pub radius: f64,
+}
+
+impl Default for ScreenCorners {
+    fn default() -> Self {
+        Self {
+            off: false,
+            radius: 10.,
+        }
+    }
+}
+
+// ELARA: see `ScreenCorners`.
+#[derive(knuffel::Decode, Debug, Clone, Copy, PartialEq)]
+pub struct ScreenCornersPart {
+    #[knuffel(child)]
+    pub off: bool,
+    #[knuffel(child)]
+    pub on: bool,
+    #[knuffel(child, unwrap(argument))]
+    pub radius: Option<FloatOrInt<0, 200>>,
+}
+
+impl MergeWith<ScreenCornersPart> for ScreenCorners {
+    fn merge_with(&mut self, part: &ScreenCornersPart) {
+        self.off |= part.off;
+        if part.on {
+            self.off = false;
+        }
+        merge!((self, part), radius);
+    }
+}
+
 #[derive(knuffel::Decode, Debug, Default, Clone, PartialEq, Eq)]
 pub struct Environment(#[knuffel(children)] pub Vec<EnvironmentVariable>);
 

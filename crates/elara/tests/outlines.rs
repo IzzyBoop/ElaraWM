@@ -545,3 +545,29 @@ fn a_dialog_the_system_focuses_gets_the_ring() {
     assert_eq!(rings.len(), 1);
     assert_eq!(rings[0].rect, around(spot, RING_WIDTH));
 }
+
+#[test]
+fn the_bottom_corners_of_the_screen_are_round_unless_the_config_says_otherwise() {
+    // On by default, in a config that does not mention them and in the one ElaraWM writes.
+    for config in [config(""), default_config()] {
+        let mut state = State::new(MockBackend::with_laptop_display(), config);
+        state.tick();
+        assert_eq!(state.backend().screen_corners(), Some(10.));
+    }
+
+    let mut state = State::new(MockBackend::with_laptop_display(), config(""));
+    state.tick();
+    state.set_config(config("screen-corners {\n radius 14\n}"));
+    state.tick();
+    assert_eq!(state.backend().screen_corners(), Some(14.));
+
+    state.set_config(config("screen-corners {\n off\n}"));
+    state.tick();
+    assert_eq!(state.backend().screen_corners(), None);
+
+    // Given back when ElaraWM quits, with everything else it drew.
+    state.set_config(config(""));
+    state.tick();
+    state.release_windows();
+    assert_eq!(state.backend().screen_corners(), None);
+}

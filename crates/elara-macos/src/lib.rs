@@ -30,9 +30,10 @@ pub use gradient::{ColorSpace, Gradient, HueInterpolation};
 pub use macos::{
     accessibility_trusted, alert, bundle_identifier, character_for_keycode, desktop_picture,
     displays, displays_have_separate_spaces, rasterize, render_hotkey_overlay, render_overview,
-    request_accessibility, request_screen_recording, run as run_main_loop,
+    render_screen_corner, request_accessibility, request_screen_recording, run as run_main_loop,
     screen_recording_permitted, set_start_at_login, start_at_login, take_overview_input,
-    HotkeyOverlayPanels, KeyTap, MacBackend, MenuBar, MenuCommand, Overlay, OverviewPanels, Wake,
+    HotkeyOverlayPanels, KeyTap, MacBackend, MenuBar, MenuCommand, Overlay, OverviewPanels,
+    ScreenCornerPanels, Wake,
 };
 pub use mock::{AspectFit, MockBackend};
 
@@ -513,4 +514,9 @@ pub trait WindowBackend {
     /// Shows the list of important key bindings in the middle of every display, on top of
     /// everything else, or takes it away with `None`.
     fn set_hotkey_overlay(&mut self, overlay: Option<&HotkeyOverlay>);
+
+    /// Rounds the bottom corners of the built-in display by this many points, drawn over
+    /// everything else, or leaves them square with `None`. Called on every pass; only a
+    /// change does anything.
+    fn set_screen_corners(&mut self, radius: Option<f64>);
 }

@@ -211,6 +211,23 @@ layout {
 }
 ```
 
+### Screen corners
+
+The built-in display of a recent MacBook has rounded top corners and square bottom ones.
+ElaraWM rounds the bottom two to match, like the frame of the newest MacBooks. The corners
+are drawn in black over everything on that display, including the Dock and full-screen
+apps, let clicks through, and don't appear in screenshots or screen recordings. External
+displays are left alone.
+
+This is on by default, with a radius of 10 points. To change the radius or turn it off:
+
+```kdl
+screen-corners {
+    radius 12
+    // off
+}
+```
+
 ### Settings that have no effect
 
 These are accepted so that niri configs load, but they do nothing. ElaraWM logs a note when

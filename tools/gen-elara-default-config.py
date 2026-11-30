@@ -54,6 +54,15 @@ HEADER = """\
 //   shown; windows opening, closing and resizing take effect at once. `off` in the
 //   `animations` section turns them all off.
 
+// ElaraWM: rounds the bottom corners of the built-in display of a MacBook, to match its
+// round top corners, the way the frame of newer MacBooks does. The corners are drawn in
+// black over everything on that display, and are left out of screenshots and recordings.
+// `radius` is in points. Put `off` inside the section to keep the corners square.
+screen-corners {
+    // off
+    radius 10
+}
+
 """
 
 # (line that must exist exactly once, replacement lines)

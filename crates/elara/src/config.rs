@@ -194,7 +194,10 @@ mod tests {
                 // The one section that is ElaraWM's own addition.
                 || matches!(
                     line,
-                    "overview {"
+                    "screen-corners {"
+                        | "    // off"
+                        | "    radius 10"
+                        | "overview {"
                         | "    window-thumbnails"
                         | "    backdrop-wallpaper"
                         | r#"    // backdrop-image "~/Pictures/wallpaper.jpg""#

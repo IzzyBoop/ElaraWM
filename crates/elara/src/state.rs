@@ -971,6 +971,9 @@ impl<B: WindowBackend> State<B> {
         }
 
         self.sync_hotkey_overlay();
+        let corners = self.config.screen_corners;
+        self.backend
+            .set_screen_corners((!corners.off).then_some(corners.radius));
 
         self.sync_focus();
 
@@ -1628,6 +1631,7 @@ impl<B: WindowBackend> State<B> {
     pub fn release_windows(&mut self) {
         self.backend.set_ghosts(&[]);
         self.backend.set_outlines(&[]);
+        self.backend.set_screen_corners(None);
         self.backend.set_overview(None);
         self.backend.set_hotkey_overlay(None);
 
