@@ -5,6 +5,17 @@ All notable changes to ElaraWM are recorded here. The format follows
 [Semantic Versioning](https://semver.org/). While ElaraWM is at 0.x, any release may change
 behavior.
 
+## [Unreleased]
+
+### Added
+
+- **Rounded bottom screen corners.** A MacBook's built-in display has rounded top corners
+  and square bottom ones. ElaraWM now rounds the bottom corners to match, like the frame
+  of the newest MacBooks. The corners are drawn in black over everything on that display,
+  let clicks through, and don't appear in screenshots or recordings. It's on by default,
+  with a radius of 10 points; the new `screen-corners` section at the top of the default
+  config changes the radius or turns it `off`.
+
 ## [0.2.3] - 2026-11-23
 
 A bug-fix release for fullscreen windows and the focus ring.

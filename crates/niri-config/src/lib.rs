@@ -83,6 +83,8 @@ pub struct Config {
     pub blur: Blur,
     pub gestures: Gestures,
     pub overview: Overview,
+    // ELARA: not in niri; see `ScreenCorners`.
+    pub screen_corners: ScreenCorners,
     pub environment: Environment,
     pub xwayland_satellite: XwaylandSatellite,
     pub window_rules: Vec<WindowRule>,
@@ -200,6 +202,8 @@ where
                 "blur" => m_merge!(blur),
                 "gestures" => m_merge!(gestures),
                 "overview" => m_merge!(overview),
+                // ELARA: not in niri; see `ScreenCorners`.
+                "screen-corners" => m_merge!(screen_corners),
                 "xwayland-satellite" => m_merge!(xwayland_satellite),
                 "switch-events" => m_merge!(switch_events),
                 "debug" => m_merge!(debug),
@@ -1697,6 +1701,10 @@ mod tests {
                 backdrop_blur: 0.0,
                 window_opacity: 1.0,
                 workspace_corner_radius: 0.0,
+            },
+            screen_corners: ScreenCorners {
+                off: false,
+                radius: 10.0,
             },
             environment: Environment(
                 [

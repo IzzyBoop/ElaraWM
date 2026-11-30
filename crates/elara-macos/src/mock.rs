@@ -56,6 +56,7 @@ pub struct MockBackend {
     overview: Option<Overview>,
     /// The list of key bindings, if it is showing.
     hotkey_overlay: Option<HotkeyOverlay>,
+    screen_corners: Option<f64>,
     /// Whether the user is looking at another macOS Space.
     away: bool,
 }
@@ -274,6 +275,11 @@ impl MockBackend {
         &self.ghosts
     }
 
+    /// How far the bottom corners of the built-in display are rounded, if they are.
+    pub fn screen_corners(&self) -> Option<f64> {
+        self.screen_corners
+    }
+
     pub fn outlines(&self) -> &[Outline] {
         &self.outlines
     }
@@ -412,6 +418,10 @@ impl WindowBackend for MockBackend {
 
     fn set_hotkey_overlay(&mut self, overlay: Option<&HotkeyOverlay>) {
         self.hotkey_overlay = overlay.cloned();
+    }
+
+    fn set_screen_corners(&mut self, radius: Option<f64>) {
+        self.screen_corners = radius;
     }
 }
 
