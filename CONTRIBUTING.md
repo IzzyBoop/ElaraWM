@@ -88,6 +88,7 @@ cargo run -p elara-macos --example probe                         # permission, d
 cargo run -p elara-macos --example overlay -- --raster out.rgba  # focus rings and borders, to a file
 cargo run -p elara-macos --example overview -- --raster out.rgba # the overview, to a file
 cargo run -p elara --example hotkey_overlay -- --raster out.rgba # the hotkey list, to a file
+cargo run -p elara --example whats_new -- out.png [--dark]       # the What's New window, to a PNG
 cargo run -p elara-macos --example thumbnails -- 4               # window previews, for 4 seconds
 cargo run -p elara-macos --example ghosts -- 3                   # a preview sliding in from the top
 ```

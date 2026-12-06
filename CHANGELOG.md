@@ -7,6 +7,12 @@ behavior.
 
 ## [Unreleased]
 
+### Added
+
+- **What's New.** ElaraWM's menu bar item now shows which version you're running, and a
+  new "What's New…" item opens a window with this changelog, newest release first. It's
+  built into the app, so it always matches your version and works offline.
+
 ### Fixed
 
 - **Another window jumped over a maximized VLC video.** When VLC maximized a video, another
@@ -16,6 +22,7 @@ behavior.
   keyboard to its neighbor, twice. ElaraWM now only moves the keyboard to another window
   when the window that went away actually had it, so a video, or anything else ElaraWM
   doesn't manage, stays in front.
+- Removed Herobrine.
 
 ## [0.3.0] - 2026-11-30
 

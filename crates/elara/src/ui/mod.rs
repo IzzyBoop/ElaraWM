@@ -4,6 +4,7 @@
 
 use elara_macos::{InputEvent, MouseEventKind};
 
+pub mod changelog;
 pub mod hotkey_overlay;
 pub mod markup;
 

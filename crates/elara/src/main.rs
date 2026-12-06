@@ -213,7 +213,9 @@ fn run(config: Config, config_path: Option<PathBuf>, log: Option<PathBuf>) -> Ex
         }
     }
 
-    let mut menu = MenuBar::new(MARK);
+    let mut menu = MenuBar::new(MARK, env!("CARGO_PKG_VERSION"));
+    // Made when it is first shown, and shared by the menu's two callers.
+    let whats_new = std::cell::RefCell::new(elara_macos::WhatsNewWindow::new());
     menu.set_log_available(log.is_some());
     menu.set_start_at_login(elara_macos::start_at_login());
 
@@ -258,6 +260,11 @@ fn run(config: Config, config_path: Option<PathBuf>, log: Option<PathBuf>) -> Ex
                                 tracing::error!("could not change starting at login: {message}");
                             }
                         }
+                    }
+                    MenuCommand::ShowWhatsNew => {
+                        whats_new
+                            .borrow_mut()
+                            .show(&elara::ui::changelog::whats_new());
                     }
                     MenuCommand::Quit => quit = true,
                 }

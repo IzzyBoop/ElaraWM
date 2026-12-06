@@ -20,7 +20,7 @@ fn main() {
         .unwrap_or(5.);
 
     let mark = include_bytes!("../../../resources/icons/elara.svg");
-    let mut bar = MenuBar::new(mark);
+    let mut bar = MenuBar::new(mark, env!("CARGO_PKG_VERSION"));
 
     // The daemon runs the loop twice when it has to wait for the permission first, with
     // this in the menu meanwhile.

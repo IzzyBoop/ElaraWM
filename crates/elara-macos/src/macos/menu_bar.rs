@@ -21,11 +21,14 @@ pub enum MenuCommand {
     ShowLog,
     /// Switch starting at login on or off.
     ToggleStartAtLogin,
+    /// Show what changed in each version.
+    ShowWhatsNew,
     Quit,
 }
 
 impl MenuCommand {
-    const ALL: [Self; 4] = [
+    const ALL: [Self; 5] = [
+        Self::ShowWhatsNew,
         Self::OpenConfig,
         Self::ShowLog,
         Self::ToggleStartAtLogin,
@@ -80,7 +83,7 @@ impl MenuTarget {
 pub struct MenuBar {
     mtm: MainThreadMarker,
     item: Retained<NSStatusItem>,
-    /// The first line of the menu, which names the workspace.
+    /// The line of the menu that names the workspace, under the version.
     header: Retained<NSMenuItem>,
     log: Retained<NSMenuItem>,
     login: Retained<NSMenuItem>,
@@ -97,7 +100,7 @@ impl MenuBar {
     /// # Panics
     ///
     /// Panics if called from a thread other than the main thread.
-    pub fn new(mark: &[u8]) -> Self {
+    pub fn new(mark: &[u8], version: &str) -> Self {
         let mtm = MainThreadMarker::new().expect("the menu bar item is made on the main thread");
         let item = NSStatusBar::systemStatusBar().statusItemWithLength(NSVariableStatusItemLength);
 
@@ -152,8 +155,10 @@ impl MenuBar {
             item
         };
 
+        add(&NSString::from_str(&format!("ElaraWM {version}")), None);
         let header = add(ns_string!("ElaraWM"), None);
         menu.addItem(&NSMenuItem::separatorItem(mtm));
+        add(ns_string!("What's New…"), Some(MenuCommand::ShowWhatsNew));
         add(ns_string!("Open Config"), Some(MenuCommand::OpenConfig));
         let log = add(ns_string!("Show Log"), Some(MenuCommand::ShowLog));
         let login = add(
