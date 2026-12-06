@@ -110,7 +110,11 @@ be captured, you see a card with the application's icon and the window's title i
 ## The menu bar item
 
 The menu bar shows ElaraWM's icon followed by the name or number of the current workspace.
-Its menu lets you open the config file, view the log, toggle "Start at Login", and quit.
+Its menu starts with the version you're running, and lets you see what's new, open the
+config file, view the log, toggle "Start at Login", and quit.
+
+"What's New…" opens a window with the changelog, newest release first. It's built into the
+app, so it always matches your version and works offline. Press Escape or ⌘W to close it.
 
 ## The hotkey list
 

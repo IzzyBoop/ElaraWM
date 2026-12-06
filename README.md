@@ -29,7 +29,8 @@ Protection enabled and uses no private APIs.
   background image.
 - **Smooth animations** when you scroll, switch workspaces or rearrange windows.
 - **Mouse support**: drag a window's edge to resize it, or hold Option and drag to move it.
-- **A menu bar item** that shows the current workspace, with an option to start at login.
+- **A menu bar item** that shows the current workspace and your version, with what's new
+  in each release and an option to start at login.
 - **Rounded bottom screen corners** on a MacBook's built-in display, to match the top ones.
 
 ## Installation

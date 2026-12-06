@@ -15,6 +15,7 @@ mod overview;
 mod run_loop;
 mod spaces;
 mod thumbnails;
+mod whats_new;
 
 use objc2_application_services::{
     kAXTrustedCheckOptionPrompt, AXIsProcessTrusted, AXIsProcessTrustedWithOptions,
@@ -32,6 +33,7 @@ pub use self::overlay::{rasterize, Overlay};
 pub use self::overview::{render_overview, take_overview_input, OverviewPanels};
 pub use self::run_loop::{run, Wake};
 pub use self::thumbnails::{request_screen_recording, screen_recording_permitted};
+pub use self::whats_new::{render_whats_new, WhatsNewWindow};
 use crate::DisplayInfo;
 
 /// Returns whether "Displays have separate Spaces" is switched on in System Settings, under

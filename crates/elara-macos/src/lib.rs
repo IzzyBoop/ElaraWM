@@ -30,10 +30,10 @@ pub use gradient::{ColorSpace, Gradient, HueInterpolation};
 pub use macos::{
     accessibility_trusted, alert, bundle_identifier, character_for_keycode, desktop_picture,
     displays, displays_have_separate_spaces, rasterize, render_hotkey_overlay, render_overview,
-    render_screen_corner, request_accessibility, request_screen_recording, run as run_main_loop,
-    screen_recording_permitted, set_start_at_login, start_at_login, take_overview_input,
-    HotkeyOverlayPanels, KeyTap, MacBackend, MenuBar, MenuCommand, Overlay, OverviewPanels,
-    ScreenCornerPanels, Wake,
+    render_screen_corner, render_whats_new, request_accessibility, request_screen_recording,
+    run as run_main_loop, screen_recording_permitted, set_start_at_login, start_at_login,
+    take_overview_input, HotkeyOverlayPanels, KeyTap, MacBackend, MenuBar, MenuCommand, Overlay,
+    OverviewPanels, ScreenCornerPanels, Wake, WhatsNewWindow,
 };
 pub use mock::{AspectFit, MockBackend};
 
@@ -351,6 +351,44 @@ pub struct TextSpan {
     pub color: Option<[f32; 4]>,
     /// The color behind the text, if any.
     pub background: Option<[f32; 4]>,
+}
+
+/// What the "What's New" window shows: the changelog, newest release first.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct WhatsNew {
+    /// The version that is running, such as `0.3.0`.
+    pub version: String,
+    pub releases: Vec<ChangelogRelease>,
+}
+
+/// One release in the changelog.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct ChangelogRelease {
+    /// Such as `0.3.0`, or `Unreleased`.
+    pub version: String,
+    /// When it was released, spelled out, such as `December 5, 2026`.
+    pub date: Option<String>,
+    pub blocks: Vec<ChangelogBlock>,
+}
+
+/// A piece of a release's notes. `indent` counts levels of nesting under a bullet.
+#[derive(Debug, Clone, PartialEq)]
+pub enum ChangelogBlock {
+    /// Such as `Added` or `Fixed`.
+    Heading(String),
+    Paragraph {
+        indent: u8,
+        text: Vec<TextSpan>,
+    },
+    Bullet {
+        indent: u8,
+        text: Vec<TextSpan>,
+    },
+    /// Text shown as it is, in a font with characters of one width, such as a config example.
+    Code {
+        indent: u8,
+        text: String,
+    },
 }
 
 /// Identifies a window for as long as it exists. Never reused within one backend.
