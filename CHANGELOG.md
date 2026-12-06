@@ -5,6 +5,18 @@ All notable changes to ElaraWM are recorded here. The format follows
 [Semantic Versioning](https://semver.org/). While ElaraWM is at 0.x, any release may change
 behavior.
 
+## [Unreleased]
+
+### Fixed
+
+- **Another window jumped over a maximized VLC video.** When VLC maximized a video, another
+  window, such as your editor, came up on top of it, and it took a couple of clicks on VLC
+  before it stayed away. VLC shows a maximized video in a separate window and closes its
+  normal one; ElaraWM took that as the window you were using closing, and handed the
+  keyboard to its neighbor, twice. ElaraWM now only moves the keyboard to another window
+  when the window that went away actually had it, so a video, or anything else ElaraWM
+  doesn't manage, stays in front.
+
 ## [0.3.0] - 2026-11-30
 
 MacBook displays get rounded corners all around.

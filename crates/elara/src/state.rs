@@ -92,6 +92,10 @@ pub struct State<B: WindowBackend> {
     pending_focus: Option<(WindowId, Instant)>,
     /// The window that had the system's keyboard focus when it was last looked at.
     system_focus: Option<WindowId>,
+    /// The window the system last reported as focused, in the order its reports came in.
+    /// Unlike [`system_focus`](Self::system_focus), which is read back when a report is
+    /// handled, this says what had the keyboard just before a window that closed.
+    reported_focus: Option<WindowId>,
     /// Whether the strip and the workspaces glide into place instead of jumping.
     animate: bool,
     /// The two-finger gesture in progress, if any.
@@ -148,6 +152,7 @@ impl<B: WindowBackend> State<B> {
             focus_dirty: false,
             pending_focus: None,
             system_focus: None,
+            reported_focus: None,
             animate: false,
             gesture: None,
             pointer_grab: None,
@@ -181,6 +186,7 @@ impl<B: WindowBackend> State<B> {
         state.backend.drain_events();
 
         state.system_focus = state.backend.focused_window();
+        state.reported_focus = state.system_focus;
         if let Some(focused) = state.system_focus {
             if state.windows.contains_key(&focused) {
                 state.layout.activate_window(&focused);
@@ -335,7 +341,8 @@ impl<B: WindowBackend> State<B> {
             // can be queued. Which window the event names is only a hint; what counts is which
             // window has focus now. If that is not a managed window, the layout keeps its
             // focus and will hear about the next managed window that gets it.
-            Event::FocusChanged(_) => {
+            Event::FocusChanged(reported) => {
+                self.reported_focus = reported;
                 let current = self.backend.focused_window();
                 // Nothing changed since the last look: this event is about a change that has
                 // already been dealt with.
@@ -566,7 +573,13 @@ impl<B: WindowBackend> State<B> {
             }
         }
 
-        self.focus_dirty = true;
+        // A window niri focused on opening is given the keyboard. One it did not, such as a
+        // dialog the system has not focused, leaves the keyboard where it is: asserting the
+        // layout's focus then would take it from whatever has it, which may be a window
+        // ElaraWM does not manage.
+        if self.layout.focus().map(|window| window.window_id()) == Some(id) {
+            self.focus_dirty = true;
+        }
     }
 
     /// Tells the layout that a floating window sits at `frame`.
@@ -597,8 +610,13 @@ impl<B: WindowBackend> State<B> {
         self.layout.remove_window(&id, Transaction::new());
         self.focus_history.retain(|other| *other != id);
         // niri picks which window is focused next; macOS has picked one too, and they need not
-        // agree.
-        self.focus_dirty = true;
+        // agree. That only matters if the window had the keyboard. If something else has it,
+        // and in particular a window ElaraWM does not manage, the user is looking at that:
+        // a video player shows its full-screen video in a window of its own and then closes
+        // its ordinary one, and focusing a neighbor then would put it over the video.
+        if self.reported_focus == Some(id) {
+            self.focus_dirty = true;
+        }
     }
 
     /// Takes a window out of the layout while it is minimized, in native fullscreen or on
