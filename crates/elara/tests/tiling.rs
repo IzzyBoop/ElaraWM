@@ -767,3 +767,40 @@ fn focusing_past_a_fullscreen_window_moves_it_out_of_the_way() {
     state.do_action(Action::FocusColumnLeft);
     assert_eq!(frame(&state, a), full);
 }
+
+#[test]
+fn a_window_closing_behind_an_untracked_one_does_not_take_its_focus() {
+    // What VLC does when a video is maximized, from a log: it puts up a full-screen window
+    // of its own, which is not managed, gives it the keyboard, then closes its ordinary
+    // window and opens a small control bar that soon leaves the Space.
+    let mut state = start(MockBackend::with_laptop_display());
+    let editor = open(&mut state, "editor");
+    let player = open(&mut state, "player");
+    state.backend_mut().user_focus(player);
+    state.tick();
+
+    state.backend_mut().user_focus_untracked();
+    state.tick();
+    state.backend_mut().close_window(player);
+    state.tick();
+    // The video keeps the keyboard: the editor is not brought up over it.
+    assert_eq!(state.backend().focused_window(), None);
+
+    let bar = state.backend_mut().open_window_with(
+        "player",
+        "",
+        Rect::new(658., 900., 483., 84.),
+        |info| info.kind = WindowKind::Dialog,
+    );
+    state.tick();
+    state.backend_mut().set_on_other_space(bar, true);
+    state.tick();
+    assert_eq!(state.backend().focused_window(), None);
+
+    // Back from full screen, the player's window comes back and is focused as usual.
+    let back = open(&mut state, "player");
+    state.backend_mut().user_focus(back);
+    state.tick();
+    assert_eq!(state.backend().focused_window(), Some(back));
+    let _ = editor;
+}

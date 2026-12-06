@@ -196,6 +196,15 @@ impl MockBackend {
     }
 
     /// The user clicks the window, or switches to it some other way.
+    /// The keyboard goes to a window that is not tracked, such as the full-screen video
+    /// window a player puts up of its own accord.
+    pub fn user_focus_untracked(&mut self) {
+        if self.focused.is_some() {
+            self.focused = None;
+            self.events.push(Event::FocusChanged(None));
+        }
+    }
+
     pub fn user_focus(&mut self, id: WindowId) {
         if self.windows.contains_key(&id) && self.focused != Some(id) {
             self.focused = Some(id);
