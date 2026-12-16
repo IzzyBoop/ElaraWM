@@ -75,6 +75,12 @@ property-based layout tests. They take about 15 seconds in release mode:
 RUN_SLOW_TESTS=1 cargo test --release -p elara-layout
 ```
 
+If you changed `tools/trim-target.sh`, run its test too:
+
+```sh
+tools/test-trim-target.sh
+```
+
 ## Testing
 
 Everything above `elara-macos` is tested against `MockBackend`, which needs neither a

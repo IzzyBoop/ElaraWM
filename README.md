@@ -116,6 +116,10 @@ tools/bundle-app.sh                 # creates target/release/ElaraWM.app
 tools/bundle-app.sh /Applications   # or installs it somewhere else
 ```
 
+Cargo keeps every old build it has made, so the `target` folder can grow to tens of
+gigabytes. `tools/bundle-app.sh` clears out old builds when it's done. You can also run
+`tools/trim-target.sh` yourself (add `-n` to see what it would delete first).
+
 Or run it straight from a terminal. In this case the permissions belong to your terminal,
 and Ctrl-C quits:
 
