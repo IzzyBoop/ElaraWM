@@ -161,3 +161,7 @@ mkdir -p "$dest"
 rm -rf "$dest/ElaraWM.app"
 mv "$app" "$dest/ElaraWM.app"
 echo "bundle-app: wrote $dest/ElaraWM.app ($version, $icon_kind, signed with \"$identity\")"
+
+# Cargo keeps every old build it has made, which runs to tens of gigabytes after a few
+# releases. A failure here is reported but does not undo the app just written.
+"$root/tools/trim-target.sh" || echo "bundle-app: could not trim old builds from target/" >&2
