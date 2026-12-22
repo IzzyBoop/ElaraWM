@@ -5,6 +5,18 @@ All notable changes to ElaraWM are recorded here. The format follows
 [Semantic Versioning](https://semver.org/). While ElaraWM is at 0.x, any release may change
 behavior.
 
+## [0.4.2] - 2026-12-22
+
+ElaraWM's own windows no longer photobomb your screenshots.
+
+### Fixed
+
+- **Screenshots and screen recordings captured ElaraWM's decorations.** The overlay, overview,
+  hotkey overlay, and ghost windows were visible to screen-capture tools (including Claude
+  Desktop's quick chat screenshots). They are now excluded, matching the screen-corner panels
+  that were already hidden.
+- Removed Herobrine.
+
 ## [0.4.1] - 2026-12-22
 
 Discord is tiled again.
