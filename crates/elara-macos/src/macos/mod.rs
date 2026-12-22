@@ -12,6 +12,7 @@ mod keys;
 mod menu_bar;
 mod overlay;
 mod overview;
+mod process;
 mod run_loop;
 mod spaces;
 mod thumbnails;

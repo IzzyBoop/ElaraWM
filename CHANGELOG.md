@@ -5,6 +5,19 @@ All notable changes to ElaraWM are recorded here. The format follows
 [Semantic Versioning](https://semver.org/). While ElaraWM is at 0.x, any release may change
 behavior.
 
+## [Unreleased]
+
+### Fixed
+
+- **Discord ignored ElaraWM and floated wherever it liked.** After a recent Discord update,
+  its window was never tiled, focused, or moved, as if ElaraWM weren't running. Discord's
+  new launcher starts the real app from a copy in your Library folder, and macOS lists
+  that copy without saying which process it is, which ElaraWM needs to reach its windows.
+  ElaraWM gave up on it after a few seconds. It now finds the process itself, so Discord
+  is tiled like any other app again. The same goes for any other app that macOS lists
+  this way.
+- Removed Herobrine.
+
 ## [0.4.0] - 2026-12-06
 
 See what's new from the menu bar, and VLC videos stay in front.
