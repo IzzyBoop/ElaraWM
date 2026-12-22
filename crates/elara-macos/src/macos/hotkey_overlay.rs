@@ -17,7 +17,7 @@ use objc2_app_kit::{
     NSAttributedStringNSStringDrawing, NSBackgroundColorAttributeName, NSBackingStoreType, NSColor,
     NSFont, NSFontAttributeName, NSFontManager, NSFontTraitMask, NSFontWeightBold,
     NSFontWeightRegular, NSForegroundColorAttributeName, NSGraphicsContext, NSPanel, NSView,
-    NSWindowCollectionBehavior, NSWindowLevel, NSWindowStyleMask,
+    NSWindowCollectionBehavior, NSWindowLevel, NSWindowSharingType, NSWindowStyleMask,
 };
 use objc2_core_foundation::{CFRetained, CGPoint, CGRect, CGSize};
 use objc2_core_graphics::{
@@ -317,6 +317,7 @@ impl Surface {
         window.setCollectionBehavior(
             NSWindowCollectionBehavior::Transient | NSWindowCollectionBehavior::IgnoresCycle,
         );
+        window.setSharingType(NSWindowSharingType::None);
 
         let layer = CALayer::new();
         layer.setFrame(rect);
