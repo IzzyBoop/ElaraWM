@@ -18,7 +18,8 @@ use objc2::runtime::AnyObject;
 use objc2::{define_class, msg_send, MainThreadMarker, MainThreadOnly};
 use objc2_app_kit::{
     NSApplication, NSBackingStoreType, NSColor, NSEvent, NSEventModifierFlags, NSEventPhase,
-    NSFont, NSImage, NSPanel, NSView, NSWindowCollectionBehavior, NSWindowLevel, NSWindowStyleMask,
+    NSFont, NSImage, NSPanel, NSView, NSWindowCollectionBehavior, NSWindowLevel,
+    NSWindowSharingType, NSWindowStyleMask,
 };
 use objc2_core_foundation::{CFRetained, CFType, CGPoint, CGRect, CGSize};
 use objc2_core_graphics::{
@@ -587,6 +588,7 @@ impl Surface {
         window.setCollectionBehavior(
             NSWindowCollectionBehavior::Transient | NSWindowCollectionBehavior::IgnoresCycle,
         );
+        window.setSharingType(NSWindowSharingType::None);
 
         let bounds = CGRect::new(CGPoint::new(0., 0.), rect.size);
         let scene = Scene::new();

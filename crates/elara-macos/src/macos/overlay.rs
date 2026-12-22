@@ -12,7 +12,8 @@ use objc2::runtime::AnyObject;
 use objc2::{MainThreadMarker, MainThreadOnly};
 use objc2_app_kit::{
     NSApplication, NSApplicationActivationPolicy, NSBackingStoreType, NSColor, NSNormalWindowLevel,
-    NSView, NSWindow, NSWindowCollectionBehavior, NSWindowNumberListOptions, NSWindowStyleMask,
+    NSView, NSWindow, NSWindowCollectionBehavior, NSWindowNumberListOptions, NSWindowSharingType,
+    NSWindowStyleMask,
 };
 use objc2_core_foundation::{CFRetained, CGPoint, CGRect, CGSize};
 use objc2_core_graphics::{
@@ -180,6 +181,7 @@ impl Surface {
         window.setCollectionBehavior(
             NSWindowCollectionBehavior::Transient | NSWindowCollectionBehavior::IgnoresCycle,
         );
+        window.setSharingType(NSWindowSharingType::None);
 
         let bounds = CGRect::new(CGPoint::new(0., 0.), rect.size);
         let root = CALayer::new();
