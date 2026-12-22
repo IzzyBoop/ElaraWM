@@ -231,6 +231,7 @@ The first release. An early beta, in daily use on one Mac with a single display.
 - Opening, closing and resizing windows aren't animated.
 - Other applications' shadows, opacity and corner radius can't be changed.
 
+[0.4.1]: https://github.com/IzzyBoop/ElaraWM/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/IzzyBoop/ElaraWM/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/IzzyBoop/ElaraWM/compare/v0.2.3...v0.3.0
 [0.2.3]: https://github.com/IzzyBoop/ElaraWM/compare/v0.2.2...v0.2.3
