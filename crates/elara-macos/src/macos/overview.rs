@@ -18,8 +18,7 @@ use objc2::runtime::AnyObject;
 use objc2::{define_class, msg_send, MainThreadMarker, MainThreadOnly};
 use objc2_app_kit::{
     NSApplication, NSBackingStoreType, NSColor, NSEvent, NSEventModifierFlags, NSEventPhase,
-    NSFont, NSImage, NSPanel, NSRunningApplication, NSView, NSWindowCollectionBehavior,
-    NSWindowLevel, NSWindowStyleMask,
+    NSFont, NSImage, NSPanel, NSView, NSWindowCollectionBehavior, NSWindowLevel, NSWindowStyleMask,
 };
 use objc2_core_foundation::{CFRetained, CFType, CGPoint, CGRect, CGSize};
 use objc2_core_graphics::{
@@ -757,7 +756,7 @@ impl Drop for OverviewPanels {
 }
 
 fn icon_of(pid: i32) -> Option<Retained<NSImage>> {
-    NSRunningApplication::runningApplicationWithProcessIdentifier(pid)?.icon()
+    super::process::running_application(pid)?.icon()
 }
 
 /// Draws one display's part of `overview` into an image, without putting anything on screen.

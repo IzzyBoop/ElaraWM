@@ -23,6 +23,8 @@ pub(super) const MINIMIZED: &str = "AXMinimized";
 pub(super) const FULLSCREEN: &str = "AXFullScreen";
 pub(super) const MAIN: &str = "AXMain";
 pub(super) const CLOSE_BUTTON: &str = "AXCloseButton";
+/// Of an application: whether it is the active one.
+pub(super) const FRONTMOST: &str = "AXFrontmost";
 
 pub(super) const ACTION_RAISE: &str = "AXRaise";
 pub(super) const ACTION_PRESS: &str = "AXPress";

@@ -16,10 +16,9 @@ use block2::RcBlock;
 use objc2::rc::Retained;
 use objc2::runtime::{NSObjectProtocol, ProtocolObject};
 use objc2_app_kit::{
-    NSApplicationActivationOptions, NSApplicationActivationPolicy, NSRunningApplication,
-    NSWorkspace, NSWorkspaceActiveSpaceDidChangeNotification,
-    NSWorkspaceDidActivateApplicationNotification, NSWorkspaceDidLaunchApplicationNotification,
-    NSWorkspaceDidTerminateApplicationNotification,
+    NSApplicationActivationOptions, NSApplicationActivationPolicy, NSWorkspace,
+    NSWorkspaceActiveSpaceDidChangeNotification, NSWorkspaceDidActivateApplicationNotification,
+    NSWorkspaceDidLaunchApplicationNotification, NSWorkspaceDidTerminateApplicationNotification,
 };
 use objc2_application_services::{AXError, AXObserver, AXUIElement};
 use objc2_core_foundation::{kCFRunLoopDefaultMode, CFRetained, CFRunLoop, CFString};
@@ -35,7 +34,7 @@ use super::hotkey_overlay::HotkeyOverlayPanels;
 use super::overlay::Overlay;
 use super::overview::OverviewPanels;
 use super::thumbnails::{Thumbnails, Wanted};
-use super::{accessibility_trusted, ax, display, spaces};
+use super::{accessibility_trusted, ax, display, process, spaces};
 use crate::{
     DisplayInfo, Error, Event, Ghost, HotkeyOverlay, Outline, Overview, OverviewItem, Rect,
     WindowBackend, WindowId, WindowInfo, WindowKind,
@@ -322,9 +321,9 @@ impl MacBackend {
             // Only applications that show in the Dock have windows worth managing. This skips
             // menu bar extras and background agents.
             .filter(|app| app.activationPolicy() == NSApplicationActivationPolicy::Regular)
-            .map(|app| {
+            .filter_map(|app| {
                 let bundle_id = app.bundleIdentifier().map(|id| id.to_string());
-                (app.processIdentifier(), bundle_id)
+                Some((process::pid_of(&app)?, bundle_id))
             })
             .collect();
 
@@ -695,7 +694,7 @@ impl MacBackend {
     /// Re-reads which window has keyboard focus and reports a change.
     fn refresh_focus(&mut self) {
         let frontmost = NSWorkspace::sharedWorkspace().frontmostApplication();
-        let pid = frontmost.as_ref().map(|app| app.processIdentifier());
+        let pid = frontmost.as_deref().and_then(process::pid_of);
         let mut described = None;
         let focused = pid.and_then(|pid| {
             let app = self.apps.get(&pid)?;
@@ -874,8 +873,20 @@ impl WindowBackend for MacBackend {
         let _ = ax::set_boolean(&window.element, ax::MAIN, true);
         ax::perform(&window.element, ax::ACTION_RAISE).map_err(|err| Self::error(id, err))?;
 
-        if let Some(app) = NSRunningApplication::runningApplicationWithProcessIdentifier(pid) {
-            app.activateWithOptions(NSApplicationActivationOptions::empty());
+        match process::running_application(pid) {
+            Some(app) if app.processIdentifier() == pid => {
+                app.activateWithOptions(NSApplicationActivationOptions::empty());
+            }
+            app => {
+                // The system lists the application with no process (see `process`), so it
+                // may not act on it. Accessibility can bring it forward by its process.
+                if let Some(observed) = self.apps.get(&pid) {
+                    let _ = ax::set_boolean(&observed.element, ax::FRONTMOST, true);
+                }
+                if let Some(app) = app {
+                    app.activateWithOptions(NSApplicationActivationOptions::empty());
+                }
+            }
         }
         Ok(())
     }
