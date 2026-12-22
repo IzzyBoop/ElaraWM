@@ -5,7 +5,9 @@ All notable changes to ElaraWM are recorded here. The format follows
 [Semantic Versioning](https://semver.org/). While ElaraWM is at 0.x, any release may change
 behavior.
 
-## [Unreleased]
+## [0.4.1] - 2026-12-22
+
+Discord is tiled again.
 
 ### Fixed
 
