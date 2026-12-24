@@ -5,6 +5,19 @@ All notable changes to ElaraWM are recorded here. The format follows
 [Semantic Versioning](https://semver.org/). While ElaraWM is at 0.x, any release may change
 behavior.
 
+## [0.4.3] - 2026-12-24
+
+Option-clicking in menus works again.
+
+### Fixed
+
+- **Clicking a menu item with Option held did nothing.** Holding Option in a menu shows extra
+  items, such as "Copy as Pathname" when you right-click a file in Finder, but clicking one
+  had no effect while ElaraWM was running. ElaraWM uses Option and a click to move windows,
+  and it took the click as meant for the window underneath the menu. It now checks for an
+  open menu first and leaves the click to it.
+- Removed Herobrine.
+
 ## [0.4.2] - 2026-12-22
 
 ElaraWM's own windows no longer photobomb your screenshots.
@@ -243,6 +256,8 @@ The first release. An early beta, in daily use on one Mac with a single display.
 - Opening, closing and resizing windows aren't animated.
 - Other applications' shadows, opacity and corner radius can't be changed.
 
+[0.4.3]: https://github.com/IzzyBoop/ElaraWM/compare/v0.4.2...v0.4.3
+[0.4.2]: https://github.com/IzzyBoop/ElaraWM/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/IzzyBoop/ElaraWM/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/IzzyBoop/ElaraWM/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/IzzyBoop/ElaraWM/compare/v0.2.3...v0.3.0
