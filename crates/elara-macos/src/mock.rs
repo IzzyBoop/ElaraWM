@@ -3,8 +3,8 @@
 use std::collections::BTreeMap;
 
 use crate::{
-    DisplayId, DisplayInfo, Error, Event, Ghost, HotkeyOverlay, Outline, Overview, Rect, Size,
-    WindowBackend, WindowId, WindowInfo, WindowKind,
+    DisplayId, DisplayInfo, Error, Event, Ghost, HotkeyOverlay, Outline, Overview, Point, Rect,
+    Size, WindowBackend, WindowId, WindowInfo, WindowKind,
 };
 
 /// A window in a [`MockBackend`], with the limits its pretend application enforces.
@@ -57,6 +57,8 @@ pub struct MockBackend {
     /// The list of key bindings, if it is showing.
     hotkey_overlay: Option<HotkeyOverlay>,
     screen_corners: Option<f64>,
+    /// Where a menu is open, if one is.
+    menu: Option<Rect>,
     /// Whether the user is looking at another macOS Space.
     away: bool,
 }
@@ -247,6 +249,11 @@ impl MockBackend {
         self.away = !active;
     }
 
+    /// A menu opens in this place, or closes with `None`. Like macOS, this reports no event.
+    pub fn set_menu(&mut self, menu: Option<Rect>) {
+        self.menu = menu;
+    }
+
     /// The window enters or leaves native fullscreen.
     pub fn set_fullscreen(&mut self, id: WindowId, fullscreen: bool) {
         if let Some(window) = self.windows.get_mut(&id) {
@@ -411,6 +418,10 @@ impl WindowBackend for MockBackend {
 
     fn home_space_active(&self) -> bool {
         !self.away
+    }
+
+    fn menu_at(&self, position: Point) -> bool {
+        self.menu.is_some_and(|menu| menu.contains(position))
     }
 
     fn set_outlines(&mut self, outlines: &[Outline]) {
