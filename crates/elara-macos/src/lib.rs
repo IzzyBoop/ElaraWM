@@ -538,6 +538,10 @@ pub trait WindowBackend {
         true
     }
 
+    /// Whether an open menu is at a point in global coordinates, on top of whatever window is
+    /// there. Menus are not windows ElaraWM tracks, so the layout does not know of them.
+    fn menu_at(&self, position: Point) -> bool;
+
     /// Shows exactly these outlines on top of the desktop, replacing whatever was shown.
     /// Later ones are drawn over earlier ones.
     fn set_outlines(&mut self, outlines: &[Outline]);

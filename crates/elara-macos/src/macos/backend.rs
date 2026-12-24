@@ -904,6 +904,10 @@ impl WindowBackend for MacBackend {
         self.home_active
     }
 
+    fn menu_at(&self, position: crate::Point) -> bool {
+        spaces::menu_at(position)
+    }
+
     fn set_outlines(&mut self, outlines: &[Outline]) {
         // This is called on every pass; most of them change nothing.
         if self.outlines == outlines && (self.overlay.is_some() || outlines.is_empty()) {

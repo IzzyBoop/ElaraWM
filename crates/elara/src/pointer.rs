@@ -314,23 +314,28 @@ impl<B: WindowBackend> State<B> {
     ///
     /// On the overview, a press without the mod key is left alone here: the overview gets
     /// it as any window would, and hands it over itself.
+    ///
+    /// A press on an open menu is always the menu's: holding Option there picks the
+    /// alternative items, such as "Copy as Pathname" in Finder.
     pub fn takes_press(&self, button: MouseButton, position: GlobalPoint, mod_down: bool) -> bool {
-        if self.overview_showing() {
-            return mod_down && self.can_grab(button, position);
-        }
-        if mod_down {
+        let takes = if mod_down {
             self.can_grab(button, position)
         } else {
-            button == MouseButton::Left && self.tab_under(position).is_some()
-        }
+            !self.overview_showing()
+                && button == MouseButton::Left
+                && self.tab_under(position).is_some()
+        };
+        // Asked last, since it is a question to the system.
+        takes && !self.backend.menu_at(position)
     }
 
     /// Whether pressing `button` at `position` with the mod key held would start moving or
     /// resizing a window.
     ///
     /// The layout decides which window is at a position, from where it put them. A window it
-    /// does not manage, such as a menu or a popover, is not known to it: a press on one of
-    /// those lands on whichever managed window is beneath.
+    /// does not manage, such as a popover, is not known to it: a press on one of those lands
+    /// on whichever managed window is beneath. Menus are ruled out by
+    /// [`takes_press()`](Self::takes_press).
     pub fn can_grab(&self, button: MouseButton, position: GlobalPoint) -> bool {
         match button {
             MouseButton::Left => self.window_under(position).is_some(),

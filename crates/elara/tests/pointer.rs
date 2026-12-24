@@ -242,6 +242,23 @@ fn the_layout_says_what_can_be_grabbed() {
 // Moving.
 
 #[test]
+fn a_mod_press_on_an_open_menu_is_left_to_the_menu() {
+    let (mut state, [a, _]) = two_columns();
+    let on_menu = center(frame(&state, a));
+    let beside_menu = point(on_menu.x + 200., on_menu.y);
+    let menu = Rect::new(on_menu.x - 50., on_menu.y - 50., 100., 100.);
+    state.backend_mut().set_menu(Some(menu));
+
+    for button in [MouseButton::Left, MouseButton::Right, MouseButton::Middle] {
+        assert!(!state.takes_press(button, on_menu, true));
+    }
+    assert!(state.takes_press(MouseButton::Left, beside_menu, true));
+
+    state.backend_mut().set_menu(None);
+    assert!(state.takes_press(MouseButton::Left, on_menu, true));
+}
+
+#[test]
 fn a_mod_click_focuses_the_window_and_moves_nothing() {
     let (mut state, [a, b]) = two_columns();
     let before = [frame(&state, a), frame(&state, b)];
